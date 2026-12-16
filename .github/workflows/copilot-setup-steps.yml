@@ -1,0 +1,42 @@
+# Optional. Needed only if you use Copilot cloud agent on GitHub.com (for example, assigning an
+# implementation slice to Copilot). It prepares the agent's environment so it can build and test.
+# Copilot runs this file only when it exists on the default branch.
+name: "Copilot Setup Steps"
+
+# Runs automatically when this file changes, so you can validate it in a pull request.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  # The job MUST be called `copilot-setup-steps`, otherwise Copilot ignores it.
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21" # TODO: match the Java version in pom.xml
+          cache: maven
+
+      # If dependencies come from a private repository (Nexus, Artifactory), add a settings.xml
+      # step that reads credentials from secrets of the "copilot" environment.
+      - name: Download Maven dependencies
+        run: |
+          if [ -f mvnw ]; then
+            chmod +x mvnw
+            ./mvnw -B -q dependency:go-offline
+          else
+            mvn -B -q dependency:go-offline
+          fi
