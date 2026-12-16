@@ -22,12 +22,10 @@ If your project already has `.github/copilot-instructions.md`, append the sectio
 │   ├── report-design-docs.instructions.md  rules for design documents
 │   ├── report-flow-kotlin.instructions.md  rules for report-flow Kotlin code
 │   └── db-migrations.instructions.md       rules for migrations
-├── agents/
-│   ├── report-architect.agent.md           design phases 1-5, new report types
-│   ├── architecture-reviewer.agent.md      read-only reviewer
-│   └── report-implementer.agent.md         implements one slice at a time
-└── workflows/
-    └── copilot-setup-steps.yml             optional: JDK and Maven for Copilot cloud agent
+└── agents/
+    ├── report-architect.agent.md           design phases 1-5, new report types
+    ├── architecture-reviewer.agent.md      read-only reviewer
+    └── report-implementer.agent.md         implements one slice at a time
 docs/
 ├── report-refactoring/
 │   ├── README.md                           usage guide
@@ -43,5 +41,4 @@ docs/
 
 1. Fill in the placeholders in `.github/copilot-instructions.md`.
 2. Adjust the `applyTo` globs in `.github/instructions/*.instructions.md` to your packages and migration folder.
-3. Keep `.github/workflows/copilot-setup-steps.yml` only if you will use Copilot cloud agent on GitHub.com, and set the JDK version in it.
-4. Commit on a branch, open Copilot Chat, select the `report-architect` agent and type `Phase 1`.
+3. Commit on a branch, open Copilot Chat, select the `report-architect` agent and type `Phase 1`.

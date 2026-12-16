@@ -11,7 +11,6 @@ This folder holds the process for designing and planning the refactoring of the 
 | `.github/agents/report-architect.agent.md` | Agent for design phases 1-5 and for adding new report types. |
 | `.github/agents/architecture-reviewer.agent.md` | Read-only reviewer for phase 6 and for implementation slices. |
 | `.github/agents/report-implementer.agent.md` | Agent that implements one slice of the plan. |
-| `.github/workflows/copilot-setup-steps.yml` | Optional. JDK and Maven for Copilot cloud agent on GitHub.com. |
 | [`playbook/`](playbook/) | Step-by-step instructions for each phase. |
 | [`reference/design-checklist.md`](reference/design-checklist.md) | Decisions the architecture must make, and common mistakes. |
 | [`templates/`](templates/) | Structure of documents 01-06 and of a report specification. |
@@ -35,7 +34,7 @@ This folder holds the process for designing and planning the refactoring of the 
 
 - **IntelliJ IDEA and other JetBrains IDEs:** open Copilot Chat, select `report-architect` in the agent picker, and type `Phase 1`.
 - **VS Code:** open Copilot Chat, select `report-architect` in the agents dropdown, and type `Phase 1`.
-- **GitHub.com, Copilot cloud agent:** best for implementation slices. Create an issue such as "Implement slice 3 of docs/report-refactoring/05-refactoring-plan.md", assign it to Copilot and choose the `report-implementer` agent. For reliable builds, merge `copilot-setup-steps.yml` to the default branch first.
+- **GitHub.com, Copilot cloud agent:** best for implementation slices. Create an issue such as "Implement slice 3 of docs/report-refactoring/05-refactoring-plan.md", assign it to Copilot and choose the `report-implementer` agent.
 - **Any other assistant:** paste the text of a playbook into the chat and attach the documents it lists.
 
 Start every phase in a new chat. The agent reads the earlier documents, not the chat history.
@@ -92,6 +91,5 @@ Plugins and agent skills are not allowed in this environment. Prompt files were 
 - [Support for different types of custom instructions](https://docs.github.com/en/copilot/reference/custom-instructions-support)
 - [Copilot customization cheat sheet](https://docs.github.com/en/copilot/reference/customization-cheat-sheet)
 - [Adding repository custom instructions](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions)
-- [Customizing the development environment for Copilot cloud agent](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-environment)
 - [About custom agents](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-custom-agents)
 - [VS Code: migrate customizations to the Copilot harness](https://code.visualstudio.com/docs/agent-customization/migrate-customizations)
